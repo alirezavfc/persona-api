@@ -1,175 +1,128 @@
 # Persona API
 
-The backend API for **Persona**, a minimal, privacy-focused, text-based social network.
+The backend API for **Persona**, a minimal, privacy-focused social network built around automatically generated Persona IDs instead of traditional usernames.
 
-Persona uses automatically generated Persona IDs instead of traditional usernames and aims to minimize the amount of personal information required to create an account.
-
-This project focuses on backend engineering, authentication, database design, API architecture, security, and infrastructure.
+The project focuses on backend engineering, authentication, database design, API architecture, security, and infrastructure.
 
 ## Project Goals
 
 - Build a maintainable backend architecture
-- Design secure authentication and authorization
-- Understand and implement relational database systems
-- Design RESTful APIs
-- Apply security best practices
-- Implement reliable data validation
-- Learn networking and server infrastructure
-- Introduce automated testing
-- Use Docker for development and deployment
+- Implement secure authentication and authorization
+- Design reliable relational database structures
+- Develop RESTful APIs
+- Apply security and data validation best practices
+- Learn networking, deployment, and server infrastructure
+- Introduce automated testing and CI/CD
 
 ## Core Features
 
-### Authentication
+### Authentication & Account Management
 
-- User registration
-- Automatically generated Persona IDs
+- User registration with automatically generated Persona IDs
 - Automatically generated Recovery Keys
-- Login with Persona ID and password
+- Login using Persona ID and password
 - Account recovery using Recovery Key
-- Password changes
-- Recovery Key regeneration
-- Secure session management
+- Password changes and Recovery Key regeneration
+- Secure session management using cookies
 
-Security requirements include:
+Security includes password hashing with Argon2id, secure Recovery Key storage, input validation, rate limiting, and session invalidation when credentials change.
 
-- Password hashing
-- Secure Recovery Key storage
-- Input validation
-- Rate limiting
-- Session invalidation when credentials change
-- Protection against unauthorized access
+### Users & Social Features
 
-### Users & Profiles
-
-- Retrieve user profiles
-- Update predefined avatars
-- Retrieve follower and following counts
+- Retrieve and update user profiles
+- Select predefined avatars
 - Follow and unfollow users
 - Permanently block users
 
-Blocking is mutual and irreversible through the normal application interface.
-
-Both users must become invisible to each other, and their existing follow relationship must be removed.
+Blocking is mutual and irreversible through the application interface. It also removes existing follow relationships and makes both users invisible to each other.
 
 ### Posts
 
-- Create text-only posts
-- Maximum post length: **400 characters**
+- Create text-only posts (maximum 400 characters)
 - Retrieve a user's posts and replies
-- Display posts and replies in chronological order
+- Display posts and replies chronologically
 
 Posts cannot be edited or deleted after publishing.
 
 ## Future Features
 
-Planned backend capabilities include:
+Planned features include:
 
 - Home feed generation
 - Likes and reposts
 - Hashtags and mentions
 - Notifications
 - User and post search
-- Private messaging with End-to-End Encryption (E2EE)
+- End-to-End Encrypted (E2EE) private messaging
 - Distributed and federated architecture
 
-These features will be introduced incrementally based on actual requirements.
+These features will be introduced incrementally as requirements evolve.
 
 ## Technology Stack
 
-### Backend
+| Area                | Technology                  |
+| ------------------- | --------------------------- |
+| Frontend            | Next.js                     |
+| Backend             | Node.js, TypeScript, NestJS |
+| API                 | REST, HTTP, JSON            |
+| Database            | PostgreSQL                  |
+| ORM                 | Prisma                      |
+| Authentication      | Sessions + Cookies          |
+| Password Hashing    | Argon2id                    |
+| Containers          | Docker + Docker Compose     |
+| Reverse Proxy       | Nginx                       |
+| CI/CD               | GitHub Actions              |
+| Workflow Automation | n8n                         |
 
-- Node.js
-- TypeScript
-- NestJS
+## Architecture
 
-### Database
+Persona API initially follows a **Modular Monolith** architecture.
 
-- PostgreSQL
-
-### Infrastructure
-
-- Docker
-- Linux
-- HTTPS/TLS
-- Reverse Proxy
-
-Additional technologies will be introduced when they solve an actual project requirement.
-
-## Architecture Approach
-
-Persona API will initially follow a **Modular Monolith** architecture.
-
-The application will be organized into logical modules based on responsibilities.
-
-Potential modules include:
+The application is organized into modules based on responsibilities, including:
 
 - Authentication
 - Users
 - Posts
 - Social Graph
 
-The architecture will evolve as the application grows. Microservices and distributed architecture are not initial requirements.
+The architecture will evolve as needed. Microservices and distributed systems are not initial requirements.
 
-## Database
+## Database & Testing
 
-PostgreSQL is the primary relational database.
+PostgreSQL is the primary relational database. Database design will focus on data integrity, relationships, constraints, indexes, transactions, and query performance.
 
-Database design will focus on:
+Testing will be introduced throughout development, covering:
 
-- Data integrity
-- Primary and foreign keys
-- Constraints
-- Indexes
-- Relationships
-- Transactions
-- Query performance
-
-Database schema and migrations will evolve alongside application requirements.
-
-## Testing
-
-Testing will be introduced throughout development.
-
-Planned testing areas:
-
-- Unit testing
-- Integration testing
-- API testing
-- End-to-End testing
-- Authentication and authorization testing
-- Security and edge-case testing
+- Unit and integration tests
+- API and end-to-end tests
+- Authentication and authorization
+- Security and edge cases
 
 ## Development Approach
 
 Development follows an incremental process:
 
-1. Define requirements.
-2. Design the API and data model.
-3. Implement the feature.
-4. Test its behavior.
-5. Review security and edge cases.
-6. Refine the architecture.
-
-The goal is to build a realistic backend while understanding the engineering decisions behind each implementation.
+1. Define requirements and data models.
+2. Design API endpoints.
+3. Implement features.
+4. Test functionality and edge cases.
+5. Review security and architecture.
+6. Refine when necessary.
 
 ## Project Status
 
-**Current focus: Authentication, Account Management, and User Profiles.**
+**Current Focus: Authentication, Account Management, and User Profiles.**
 
-The initial implementation phase focuses on:
+The initial phase covers:
 
 - PostgreSQL and Docker setup
-- Database schema design
-- User registration
+- Database schema and Prisma integration
+- Registration and account recovery
 - Persona ID and Recovery Key generation
-- Password hashing
-- Login and session management
-- Account recovery
-- User profile APIs
-- Follow and permanent block functionality
+- Password hashing and session management
+- User profiles, following, and blocking
 - Post creation and retrieval
 
-The Home Feed and other social features will be implemented in later phases.
+Deployment, Nginx, CI/CD, and workflow automation will be introduced in later stages.
 
-Persona API is an evolving project. Architecture and implementation decisions will be refined as development progresses.
+Persona API is an evolving project. Technologies and architectural decisions may change as the project grows.
